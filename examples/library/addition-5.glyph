@@ -1,0 +1,9 @@
+﻿# GLYPH mathematics example
+# Exercise: addition 5
+
+first = 60
+second = 7
+
+result = first + second
+
+say result
