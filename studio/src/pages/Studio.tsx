@@ -60,7 +60,7 @@ export default function Studio() {
       <div className="studio-heading">
         <div>
           <span>WORKSPACE / 01</span>
-          <h1>STUDIO<span className="acid">✳</span></h1>
+          <h1>STUDIO<span className="acid"></span></h1>
         </div>
         <p>Think freely. Write simply.</p>
       </div>
@@ -271,5 +271,6 @@ export default function Studio() {
     </main>
   );
 }
+
 
 
