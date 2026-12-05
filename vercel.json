@@ -1,0 +1,12 @@
+﻿{
+  "framework": null,
+  "installCommand": "npm ci && npm ci --prefix studio",
+  "buildCommand": "npm run build --prefix studio",
+  "outputDirectory": "studio/dist",
+  "rewrites": [
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
+  ]
+}
