@@ -1,4 +1,5 @@
-﻿import { tokenize } from "./lexer/lexer.js";
+﻿import { normalizeMeasurements } from "./human/measurements.js";
+import { tokenize } from "./lexer/lexer.js";
 import { Parser } from "./parser/parser.js";
 import { Interpreter } from "./interpreter/interpreter.js";
 import { normalizeLanguage } from "./human/multilingual.js";
@@ -16,7 +17,7 @@ export type { Token, TokenType } from "./lexer/token.js";
 
 export function runGlyph(source: string, inputs: string[] = []) {
   const normalized = normalizeLanguage(source);
-  const tokens = normalizeMath(tokenize(normalized));
+  const tokens = normalizeMeasurements(normalizeMath(tokenize(normalized)));
   const ast = new Parser(tokens).parse();
   const result = new Interpreter(inputs).run(ast);
 
@@ -26,4 +27,5 @@ export function runGlyph(source: string, inputs: string[] = []) {
     ...result
   };
 }
+
 
