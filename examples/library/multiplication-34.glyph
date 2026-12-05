@@ -1,0 +1,9 @@
+﻿# GLYPH mathematics example
+# Exercise: multiplication 34
+
+first = 408
+second = 36
+
+result = first * second
+
+say result
