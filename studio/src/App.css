@@ -837,3 +837,43 @@ footer strong {
   }
 }
 
+
+.big-symbol {
+    display: none !important;
+}
+
+.marquee-track span::before,
+.marquee-track span::after {
+    content: none !important;
+    display: none !important;
+}
+
+.marquee-track span {
+    padding-right: 70px;
+}
+
+
+.brand-logo {
+    width: 165px;
+    height: auto;
+    display: block;
+    object-fit: contain;
+}
+
+.footer-logo {
+    width: 185px;
+    height: auto;
+    object-fit: contain;
+}
+
+.big-symbol,
+.glyph-signature {
+    display: none !important;
+}
+
+@media(max-width: 800px) {
+    .brand-logo {
+        width: 115px;
+    }
+}
+
