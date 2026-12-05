@@ -1,35 +1,58 @@
-﻿import { readFileSync } from "node:fs";
+﻿#!/usr/bin/env node
+
+import { readFileSync } from "node:fs";
 import { runGlyph } from "../engine/index.js";
 
-const file = process.argv[2];
+const args = process.argv.slice(2);
+const file = args[0];
 
-if (!file) {
-  console.log("Usage: npm run glyph -- program.glyph");
-  process.exit(1);
+if (file === "--version" || file === "-v") {
+  console.log("GLYPH v0.4.0");
+  process.exit(0);
+}
+
+if (!file || file === "--help" || file === "-h") {
+  console.log(`
+GLYPH — Human first. Computer second.
+
+Usage:
+  glyph program.glyph
+  glyph program.glyph --trace
+  glyph program.glyph --input "Alex"
+  glyph --version
+  glyph --help
+  `);
+
+  process.exit(0);
 }
 
 try {
   const source = readFileSync(file, "utf8");
-  const result = runGlyph(source);
+  const inputs: string[] = [];
 
-  console.log("\nGLYPH ENGINE v0.2.0");
-  console.log("--------------------------\n");
+  for (let i = 1; i < args.length; i++) {
+    if (args[i] === "--input") {
+      if (i + 1 >= args.length) {
+        throw new Error("Please provide a value after --input.");
+      }
+
+      inputs.push(args[++i]);
+    }
+  }
+
+  const result = runGlyph(source, inputs);
 
   for (const line of result.output) {
     console.log(line);
   }
 
-  console.log("\n--------------------------");
-  console.log("Execution successful");
-  console.log(`Operations: ${result.steps}`);
-
-  if (process.argv.includes("--trace")) {
+  if (args.includes("--trace")) {
     console.log(JSON.stringify(result.traces, null, 2));
   }
 } catch (error) {
   console.error(
-    "\nGLYPH needs your attention:\n",
-    error instanceof Error ? error.message : error
+    "GLYPH: " +
+    (error instanceof Error ? error.message : String(error))
   );
 
   process.exitCode = 1;
