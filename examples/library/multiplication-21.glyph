@@ -1,0 +1,9 @@
+﻿# GLYPH mathematics example
+# Exercise: multiplication 21
+
+first = 252
+second = 23
+
+result = first * second
+
+say result
