@@ -1,19 +1,22 @@
 <div align="center">
-  <img src="assets/glyph-readme-banner.png" alt="GLYPH — official logo" width="100%" />
-  <h1>Human first. Computer second.</h1>
-  <p><strong>A human-first programming language. A creative playground. A new way to learn code.</strong></p>
-  <p>Think in ideas. Write in words. Watch your logic come alive.</p>
-  <a href="https://glyph-studio-ten.vercel.app/studio"><img alt="Launch Studio" src="https://img.shields.io/badge/LAUNCH-STUDIO-D5FF40?style=for-the-badge&labelColor=111111" /></a>
-  <a href="https://glyph-studio-ten.vercel.app/creative"><img alt="Creative Lab" src="https://img.shields.io/badge/CREATIVE-LAB-FF542E?style=for-the-badge&labelColor=111111" /></a>
-  <a href="https://glyph-studio-ten.vercel.app/docs"><img alt="Documentation" src="https://img.shields.io/badge/READ-THE_DOCS-3448FF?style=for-the-badge&labelColor=111111" /></a>
-  <br/><br/>
-  <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white" />
-  <img alt="React" src="https://img.shields.io/badge/React-111111?style=flat-square&logo=react" />
-  <img alt="Vite" src="https://img.shields.io/badge/Vite-646CFF?style=flat-square&logo=vite&logoColor=white" />
-  <img alt="Runtime" src="https://img.shields.io/badge/runtime-custom_interpreter-FF542E?style=flat-square" />
-  <img alt="Status" src="https://img.shields.io/badge/status-experimental-D5FF40?style=flat-square&labelColor=111111" />
-  <br/><br/>
-  <a href="https://glyph-studio-ten.vercel.app/">Website</a> · <a href="#the-language">Language</a> · <a href="#the-ecosystem">Ecosystem</a> · <a href="#under-the-hood">Architecture</a> · <a href="#run-locally">Local setup</a>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/glyph-logo-dark-mode.png">
+    <source media="(prefers-color-scheme: light)" srcset="assets/glyph-logo-light-mode.png">
+    <img src="assets/glyph-logo-light-mode.png" alt="GLYPH" width="380">
+  </picture>
+  <br><br>
+  <a href="https://glyph-studio-ten.vercel.app/"><img src="assets/glyph-showcase.png" alt="GLYPH — Human first. Computer second. Illustrated Studio editor and output" width="100%"></a>
+  <br><br>
+  <a href="https://www.typescriptlang.org/"><img src="https://img.shields.io/badge/TypeScript-3178C6?style=flat&logo=typescript&logoColor=white" alt="TypeScript"></a>
+  <a href="https://react.dev/"><img src="https://img.shields.io/badge/React-149ECA?style=flat&logo=react&logoColor=white" alt="React"></a>
+  <a href="https://vite.dev/"><img src="https://img.shields.io/badge/Vite-646CFF?style=flat&logo=vite&logoColor=white" alt="Vite"></a>
+  <img src="https://img.shields.io/badge/runtime-custom_interpreter-FF542E?style=flat" alt="Custom interpreter">
+  <img src="https://img.shields.io/badge/languages-EN%20%7C%20BN%20%7C%20HI-7950A8?style=flat" alt="English Bengali Hindi">
+  <img src="https://img.shields.io/badge/editor-VS_Code-007ACC?style=flat" alt="VS Code">
+  <a href="https://glyph-studio-ten.vercel.app/"><img src="https://img.shields.io/badge/website-Vercel-111111?style=flat&logo=vercel" alt="Vercel website"></a>
+  <img src="https://img.shields.io/badge/status-experimental-B5D92D?style=flat" alt="Experimental">
+  <br><br>
+  <b><a href="https://glyph-studio-ten.vercel.app/studio">Try Studio</a> · <a href="#01--why-glyph-exists">What it does</a> · <a href="#02--the-language">Language</a> · <a href="#03--the-ecosystem">Ecosystem</a> · <a href="#04--under-the-hood">Architecture</a> · <a href="#05--run-locally">Install</a> · <a href="https://glyph-studio-ten.vercel.app/docs">Documentation</a></b>
 </div>
 
 ---
@@ -91,7 +94,7 @@ end
 - **Studio:** Monaco-based editing, programming templates, execution feedback and code explanations.
 - **Universe:** inspect the structure behind a program rather than treating the interpreter as a black box.
 - **Creative Lab:** turn executable logic into visual compositions.
-- **VS Code:** local `.glyph` language support, syntax highlighting and snippets. Marketplace publication is planned.
+- **VS Code:** local `.glyph` language support, syntax highlighting and snippets. The extension is available for local installation from the project; Marketplace publication is not yet confirmed.
 
 ## 04 / Under the hood
 
@@ -146,6 +149,10 @@ Open the local URL printed by Vite. For the CLI:
 npm run build
 node dist/cli/index.js --help
 ```
+
+### VS Code extension (local)
+
+Open the `vscode-glyph` folder and package the extension with `npx @vscode/vsce package --allow-missing-repository`. Install the resulting `.vsix` using `code --install-extension <file.vsix>`. For a bundled runtime build, follow the extension source and build the engine first.
 
 ### Verify the project
 
