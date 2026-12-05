@@ -1,0 +1,9 @@
+﻿# GLYPH mathematics example
+# Exercise: multiplication 37
+
+first = 444
+second = 39
+
+result = first * second
+
+say result
