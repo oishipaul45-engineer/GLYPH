@@ -1,0 +1,9 @@
+﻿# GLYPH mathematics example
+# Exercise: division 19
+
+first = 228
+second = 21
+
+result = first / second
+
+say result
