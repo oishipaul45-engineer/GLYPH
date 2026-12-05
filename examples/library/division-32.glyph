@@ -1,0 +1,9 @@
+﻿# GLYPH mathematics example
+# Exercise: division 32
+
+first = 384
+second = 34
+
+result = first / second
+
+say result
