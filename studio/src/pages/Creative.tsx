@@ -1,4 +1,5 @@
-﻿import { useRef, useState } from "react";
+﻿
+import { useEffect, useRef, useState } from "react";
 import { Play, Download, RotateCcw } from "lucide-react";
 import { runGraphics } from "../../../engine/graphics/index";
 import type { Shape } from "../../../engine/graphics/index";
@@ -136,16 +137,67 @@ export default function Creative() {
   const [error, setError] = useState("");
   const [selected, setSelected] = useState("Bauhaus");
   const [paused, setPaused] = useState(false);
+  const [programMode, setProgramMode] = useState(false);
   const svg = useRef<SVGSVGElement>(null);
+  const workerRef = useRef<Worker | null>(null);
+  const timeoutRef = useRef<number | undefined>(undefined);
 
-  function execute(source = code) {
-    try {
-      setScene(runGraphics(source));
-      setError("");
-    } catch (err) {
-      setError(err instanceof Error ? err.message : String(err));
+  const [rendering, setRendering] = useState(false);
+
+  useEffect(() => {
+    return () => {
+      workerRef.current?.terminate();
+      window.clearTimeout(timeoutRef.current);
+    };
+  }, []);
+
+  function execute(source = code, useProgram = programMode) {
+    workerRef.current?.terminate();
+    window.clearTimeout(timeoutRef.current);
+
+    setRendering(true);
+    setError("");
+
+    const worker = new Worker(
+      new URL("../workers/creative.worker.ts", import.meta.url),
+      { type: "module" }
+    );
+
+    workerRef.current = worker;
+
+    function finish() {
+      worker.terminate();
+      window.clearTimeout(timeoutRef.current);
+      workerRef.current = null;
+      setRendering(false);
     }
+
+    worker.onmessage = event => {
+      if (event.data.success) {
+        setScene(event.data.scene);
+      } else {
+        setError(event.data.error);
+      }
+
+      finish();
+    };
+
+    worker.onerror = event => {
+      setError(event.message || "Graphics engine could not start.");
+      finish();
+    };
+
+    timeoutRef.current = window.setTimeout(() => {
+      setError("Your artwork exceeded the execution time limit.");
+      finish();
+    }, 5000);
+
+    worker.postMessage({
+      source,
+      programming: useProgram
+    });
   }
+
 
   function download(blob: Blob, name: string) {
     const url = URL.createObjectURL(blob);
@@ -215,7 +267,41 @@ export default function Creative() {
         <p>Write an idea.<br />Watch it take shape.</p>
       </div>
 
-      <div className="creative-toolbar">
+      <div className="creative-mode">
+  <button
+    className={!programMode ? "selected" : ""}
+    onClick={() => {
+      setProgramMode(false);
+      setCode(examples.Bauhaus);
+      execute(examples.Bauhaus, false);
+    }}>
+    DRAWING MODE
+  </button>
+
+  <button
+    className={programMode ? "selected" : ""}
+    onClick={() => {
+      setProgramMode(true);
+
+      const source = `say artboard(800, 600, "#F4F1E8")
+
+size = 30
+x = 100
+
+repeat 8 times
+    say circle(size, "#FF542E", x, 300)
+    size = size + 20
+    x = x + 80
+end`;
+
+      setCode(source);
+      execute(source, true);
+    }}>
+    PROGRAMMING MODE
+  </button>
+</div>
+
+<div className="creative-toolbar">
         <div className="creative-presets">
           {Object.entries(examples).map(([name, source]) => (
             <button
@@ -224,7 +310,7 @@ export default function Creative() {
               onClick={() => {
                 setSelected(name);
                 setCode(source);
-                execute(source);
+                setProgramMode(false); execute(source, false);
               }}
             >
               {name}
@@ -232,8 +318,8 @@ export default function Creative() {
           ))}
         </div>
 
-        <button className="creative-run" onClick={() => execute()}>
-          <Play size={18} /> RUN CODE
+        <button className="creative-run" disabled={rendering} onClick={() => execute()}>
+          <Play size={18} /> {rendering ? "RENDERING..." : "RUN CODE"}
         </button>
       </div>
 
@@ -292,7 +378,7 @@ export default function Creative() {
             <button aria-label="Reset artwork" onClick={() => {
               setSelected("Bauhaus");
               setCode(examples.Bauhaus);
-              execute(examples.Bauhaus);
+              setProgramMode(false); execute(examples.Bauhaus, false);
             }}>
               <RotateCcw size={15} />
             </button>
@@ -308,3 +394,5 @@ export default function Creative() {
     </main>
   );
 }
+
+
