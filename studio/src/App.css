@@ -1584,3 +1584,30 @@ footer strong {
     background: white;
 }
 
+
+.creative-mode {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 18px;
+}
+
+.creative-mode button {
+    background: transparent;
+    color: #111;
+    border: 1px solid #111;
+    padding: 14px 24px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.creative-mode button.selected {
+    background: #111;
+    color: #d5ff40;
+}
+
+.creative-mode button:hover {
+    background: #ff542e;
+    color: #111;
+}
+
