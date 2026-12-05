@@ -1,0 +1,9 @@
+﻿# GLYPH mathematics example
+# Exercise: division 10
+
+first = 120
+second = 12
+
+result = first / second
+
+say result
