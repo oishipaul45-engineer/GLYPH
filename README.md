@@ -21,6 +21,14 @@
 
 ---
 
+<div align="center"><img src="assets/glyph-extra-pillars.png" alt="Readable syntax, local interpreter, visual learning" width="100%"></div>
+
+<div align="center">
+<a href="https://glyph-studio-ten.vercel.app/studio"><img alt="Open Studio" src="https://img.shields.io/badge/OPEN-STUDIO-D5FF40?style=for-the-badge&labelColor=111111"></a>
+<a href="https://glyph-studio-ten.vercel.app/creative"><img alt="Explore Creative Lab" src="https://img.shields.io/badge/CREATE-ART-FF542E?style=for-the-badge&labelColor=111111"></a>
+<a href="https://glyph-studio-ten.vercel.app/academy"><img alt="Start learning" src="https://img.shields.io/badge/START-LEARNING-C4B5FD?style=for-the-badge&labelColor=111111"></a>
+</div>
+
 ## 01 / Why GLYPH exists
 
 <div align="center"><img src="assets/glyph-philosophy.png" alt="01 / Why GLYPH exists — GLYPH visual overview" width="100%"></div>
@@ -81,6 +89,18 @@ repeat 8 times
 end
 ```
 
+<div align="center"><img src="assets/glyph-extra-art.png" alt="Illustrative artwork: eight circles generated through a loop" width="100%"></div>
+
+<details><summary><b>More language experiments</b></summary>
+
+```text
+say range(1, 5)
+say unique([1, 1, 2])
+say factorial(5)
+```
+
+</details>
+
 ## 03 / The ecosystem
 
 <div align="center"><img src="assets/glyph-ecosystem.png" alt="03 / The ecosystem — GLYPH visual overview" width="100%"></div>
@@ -94,6 +114,11 @@ end
 | [**Academy ↗**](https://glyph-studio-ten.vercel.app/academy) | Learn through interactive lessons and exercises. |
 | [**Codex ↗**](https://glyph-studio-ten.vercel.app/docs) | Discover language syntax and built-in actions. |
 | [**Playground ↗**](https://glyph-studio-ten.vercel.app/playground) | Experiment with practical, editable examples. |
+
+<div align="center"><img src="assets/glyph-extra-quickstart.png" alt="Choose Studio, Creative Lab or Execution Universe" width="100%"></div>
+
+| [Write code →](https://glyph-studio-ten.vercel.app/studio) | [Make art →](https://glyph-studio-ten.vercel.app/creative) | [Explore execution →](https://glyph-studio-ten.vercel.app/universe) |
+| :---: | :---: | :---: |
 
 ### A workspace built for understanding
 
@@ -138,6 +163,23 @@ The runtime and interface are separate concerns. The language engine implements 
 | Execution isolation | Web Workers |
 | Tests | Vitest |
 | Deployment | Vercel |
+
+### A closer look at execution
+
+<div align="center"><img src="assets/glyph-extra-trace.png" alt="Illustrative execution: assign score 85, check score against 40, output Passed" width="100%"></div>
+
+```text
+score = 85
+if score >= 40
+    say "Passed"
+end
+```
+
+<details><summary><b>How this program is evaluated</b></summary>
+
+The assignment stores a number, the comparison evaluates to true, and the output statement displays `Passed`. Universe lets learners inspect recorded execution rather than only seeing the final answer.
+
+</details>
 
 ## 05 / Run locally
 
