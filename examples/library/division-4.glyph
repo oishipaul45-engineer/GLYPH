@@ -1,0 +1,9 @@
+﻿# GLYPH mathematics example
+# Exercise: division 4
+
+first = 48
+second = 6
+
+result = first / second
+
+say result
