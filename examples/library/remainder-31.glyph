@@ -1,0 +1,9 @@
+﻿# GLYPH mathematics example
+# Exercise: remainder 31
+
+first = 372
+second = 33
+
+result = first % second
+
+say result
