@@ -1,0 +1,34 @@
+﻿{
+  "name": "glyph-language",
+  "displayName": "GLYPH Language",
+  "description": "Language support for the human-first GLYPH programming language.",
+  "version": "0.1.0",
+  "publisher": "glyph-language",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": ["Programming Languages", "Snippets"],
+  "contributes": {
+    "languages": [
+      {
+        "id": "glyph",
+        "aliases": ["GLYPH", "Glyph"],
+        "extensions": [".glyph"],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "glyph",
+        "scopeName": "source.glyph",
+        "path": "./syntaxes/glyph.tmLanguage.json"
+      }
+    ],
+    "snippets": [
+      {
+        "language": "glyph",
+        "path": "./snippets/glyph.json"
+      }
+    ]
+  }
+}
