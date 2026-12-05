@@ -1,7 +1,7 @@
 ﻿import { motion, useReducedMotion } from "motion/react";
 
 const symbols = [
-  "G.", "{}", "</>", "✳",
+  "G.", "{}", "</>", "",
   "01", "=>", "()", "+"
 ];
 
@@ -57,3 +57,4 @@ export default function GlyphSculpture() {
     </div>
   );
 }
+
