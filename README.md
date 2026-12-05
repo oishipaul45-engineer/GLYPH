@@ -23,6 +23,8 @@
 
 ## 01 / Why GLYPH exists
 
+<div align="center"><img src="assets/glyph-philosophy.png" alt="01 / Why GLYPH exists — GLYPH visual overview" width="100%"></div>
+
 Learning programming should begin with thinking, not memorising punctuation. GLYPH is an experimental language and development ecosystem that explores how readable syntax, multilingual access, visual feedback and creative expression can make programming more approachable.
 
 It is not a prompt wrapper. GLYPH has its own lexer, parser, abstract syntax tree, interpreter and runtime environment. Programs execute through language rules rather than an external AI service.
@@ -30,6 +32,8 @@ It is not a prompt wrapper. GLYPH has its own lexer, parser, abstract syntax tre
 > Less syntax. More imagination.
 
 ## 02 / The language
+
+<div align="center"><img src="assets/glyph-language.png" alt="02 / The language — GLYPH visual overview" width="100%"></div>
 
 **Your first program:**
 
@@ -79,6 +83,8 @@ end
 
 ## 03 / The ecosystem
 
+<div align="center"><img src="assets/glyph-ecosystem.png" alt="03 / The ecosystem — GLYPH visual overview" width="100%"></div>
+
 | Space | Experience |
 | :--- | :--- |
 | [**Home ↗**](https://glyph-studio-ten.vercel.app/) | Discover the language and its philosophy. |
@@ -97,6 +103,8 @@ end
 - **VS Code:** local `.glyph` language support, syntax highlighting and snippets. The extension is available for local installation from the project; Marketplace publication is not yet confirmed.
 
 ## 04 / Under the hood
+
+<div align="center"><img src="assets/glyph-architecture.png" alt="04 / Under the hood — GLYPH visual overview" width="100%"></div>
 
 ```mermaid
 flowchart TD
@@ -132,6 +140,8 @@ The runtime and interface are separate concerns. The language engine implements 
 | Deployment | Vercel |
 
 ## 05 / Run locally
+
+<div align="center"><img src="assets/glyph-tooling.png" alt="05 / Run locally — GLYPH visual overview" width="100%"></div>
 
 Requirements: Node.js, npm and Git.
 
@@ -177,6 +187,8 @@ GLYPH/
 
 ## 06 / Where GLYPH is going
 
+<div align="center"><img src="assets/glyph-roadmap.png" alt="06 / Where GLYPH is going — GLYPH visual overview" width="100%"></div>
+
 GLYPH is an experimental project, not a production-certified language. Its current direction includes richer multilingual support, a more unified graphics runtime, stronger diagnostics, expanded testing and public editor extension distribution.
 
 Current limitations include selected multilingual keywords, limited multiline expressions, interactive input through execution replay, and graphics generated through a bridge rather than a single unified graphics AST. Execution playback is not a full debugger.
@@ -186,7 +198,7 @@ Feedback, reproducible bug reports and ideas for beginner-friendly language desi
 ---
 
 <div align="center">
-  <h2>THINK. WRITE. CREATE.</h2>
+  <a href="https://glyph-studio-ten.vercel.app/"><img src="assets/glyph-footer.png" alt="Think. Write. Create." width="100%"></a>
   <p>Built by <a href="https://github.com/oishipaul45-engineer">Oishi Paul</a>.</p>
   <p><a href="https://glyph-studio-ten.vercel.app/">Explore GLYPH</a> · <a href="https://github.com/oishipaul45-engineer/GLYPH">View source</a></p>
   <sub>Human first. Computer second.</sub>
