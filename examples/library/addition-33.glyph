@@ -1,0 +1,9 @@
+﻿# GLYPH mathematics example
+# Exercise: addition 33
+
+first = 396
+second = 35
+
+result = first + second
+
+say result
