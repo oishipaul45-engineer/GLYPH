@@ -83,6 +83,47 @@ export class Parser {
   private statement(): Statement {
     const line = this.current().line;
 
+    if (this.match("action")) {
+      const name = this.identifier();
+      const params: string[] = [];
+
+      this.expect("(");
+
+      if (!this.check(")")) {
+        do {
+          const param = this.identifier();
+
+          if (params.includes(param)) {
+            throw new Error(`Line ${line}: Duplicate parameter '${param}'.`);
+          }
+
+          params.push(param);
+        } while (this.match(","));
+      }
+
+      this.expect(")");
+      this.endLine();
+
+      const body = this.block(["end"]);
+      this.expect("end");
+
+      return {
+        kind: "Action",
+        name,
+        params,
+        body,
+        line
+      };
+    }
+
+    if (this.match("return")) {
+      return {
+        kind: "Return",
+        value: this.expression(),
+        line
+      };
+    }
+
     if (this.match("say")) {
       return { kind: "Say", value: this.expression(), line };
     }
@@ -184,6 +225,14 @@ export class Parser {
   private primary(): Expression {
     const token = this.advance();
 
+    if (token.type === "KEYWORD" && token.value === "ask") {
+      return {
+        kind: "Call",
+        name: "ask",
+        args: [this.expression(7)]
+      };
+    }
+
     if (token.type === "NUMBER") {
       return { kind: "Literal", value: Number(token.value) };
     }
@@ -250,5 +299,7 @@ export class Parser {
     );
   }
 }
+
+
 
 

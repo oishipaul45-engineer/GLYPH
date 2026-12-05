@@ -1,4 +1,5 @@
-﻿import type { Expression, Statement, Program } from "../ast/nodes.js";
+﻿import { convert, formatMoney } from "../stdlib/measurements.js";
+import type { Expression, Statement, Program } from "../ast/nodes.js";
 import { Environment } from "../runtime/environment.js";
 import type { Value } from "../runtime/environment.js";
 
@@ -18,8 +19,29 @@ function display(value: Value): string {
   return String(value);
 }
 
+class ReturnSignal {
+  value: Value;
+
+  constructor(value: Value) {
+    this.value = value;
+  }
+}
+
+interface GlyphAction {
+  params: string[];
+  body: Statement[];
+  environment: Environment;
+}
+
 export class Interpreter {
   private environment = new Environment();
+  private actions = new Map<string, GlyphAction>();
+  private callDepth = 0;
+  private inputs: string[] = [];
+
+  constructor(inputs: string[] = []) {
+    this.inputs = [...inputs];
+  }
   private output: string[] = [];
   private traces: Trace[] = [];
   private steps = 0;
@@ -29,6 +51,8 @@ export class Interpreter {
 
   run(program: Program) {
     this.environment = new Environment();
+    this.actions.clear();
+    this.callDepth = 0;
     this.output = [];
     this.traces = [];
     this.steps = 0;
@@ -75,6 +99,23 @@ export class Interpreter {
 
     try {
       switch (statement.kind) {
+        case "Action":
+          this.actions.set(statement.name, {
+            params: statement.params,
+            body: statement.body,
+            environment: this.environment
+          });
+          break;
+
+        case "Return":
+          if (this.callDepth === 0) {
+            throw new Error("Return must be inside an action.");
+          }
+
+          throw new ReturnSignal(
+            this.evaluate(statement.value)
+          );
+
         case "Assign":
           this.environment.set(
             statement.name,
@@ -145,6 +186,7 @@ export class Interpreter {
 
       this.trace(statement);
     } catch (error) {
+      if (error instanceof ReturnSignal) throw error;
       const message = error instanceof Error
         ? error.message
         : String(error);
@@ -254,6 +296,75 @@ export class Interpreter {
   }
 
   private call(name: string, args: Value[]): Value {
+    const action = this.actions.get(name);
+
+    if (action) {
+      if (args.length !== action.params.length) {
+        throw new Error(
+          `${name} expects ${action.params.length} values.`
+        );
+      }
+
+      if (this.callDepth >= 64) {
+        throw new Error("Too many nested action calls.");
+      }
+
+      const previous = this.environment;
+      this.environment = new Environment(action.environment);
+      this.callDepth++;
+
+      try {
+        action.params.forEach((param, i) => {
+          this.environment.set(param, args[i]);
+        });
+
+        this.executeBlock(action.body);
+
+        return null;
+      } catch (error) {
+        if (error instanceof ReturnSignal) {
+          return error.value;
+        }
+
+        throw error;
+      } finally {
+        this.environment = previous;
+        this.callDepth--;
+      }
+    }
+
+    if (name === "ask") {
+      if (args.length !== 1 || typeof args[0] !== "string") {
+        throw new Error("Ask needs one question written as text.");
+      }
+
+      if (this.inputs.length === 0) {
+        throw new Error(`Input needed: ${args[0]}`);
+      }
+
+      return this.inputs.shift()!;
+    }
+
+    if (name === "convert") {
+      if (
+        args.length !== 3 ||
+        typeof args[1] !== "string" ||
+        typeof args[2] !== "string"
+      ) {
+        throw new Error('Use convert(amount, "from", "to").');
+      }
+
+      return convert(this.number(args[0]), args[1], args[2]);
+    }
+
+    if (name === "money") {
+      if (args.length !== 2 || typeof args[1] !== "string") {
+        throw new Error('Use money(amount, "INR").');
+      }
+
+      return formatMoney(this.number(args[0]), args[1]);
+    }
+
     const value = args[0] ?? null;
 
     if (args.length !== 1) {
@@ -310,4 +421,6 @@ export class Interpreter {
     }
   }
 }
+
+
 

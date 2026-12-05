@@ -798,3 +798,42 @@ footer strong {
     transform: translateY(-2px);
 }
 
+
+.glyph-input-panel {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  align-items: center;
+  gap: 24px;
+  padding: 18px;
+  border: 1px solid #444;
+  border-top: 0;
+  background: #191919;
+}
+
+.glyph-input-panel strong {
+  color: #d5ff40;
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+
+.glyph-input-panel p {
+  color: #aaa;
+  font-size: 12px;
+  margin-top: 6px;
+}
+
+.glyph-input-panel textarea {
+  background: #111;
+  border: 1px solid #555;
+  color: #fff;
+  padding: 14px;
+  resize: vertical;
+  min-height: 65px;
+}
+
+@media(max-width: 800px) {
+  .glyph-input-panel {
+    grid-template-columns: 1fr;
+  }
+}
+

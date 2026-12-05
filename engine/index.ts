@@ -14,11 +14,11 @@ export {
 
 export type { Token, TokenType } from "./lexer/token.js";
 
-export function runGlyph(source: string) {
+export function runGlyph(source: string, inputs: string[] = []) {
   const normalized = normalizeLanguage(source);
   const tokens = normalizeMath(tokenize(normalized));
   const ast = new Parser(tokens).parse();
-  const result = new Interpreter().run(ast);
+  const result = new Interpreter(inputs).run(ast);
 
   return {
     tokens,
@@ -26,3 +26,4 @@ export function runGlyph(source: string) {
     ...result
   };
 }
+

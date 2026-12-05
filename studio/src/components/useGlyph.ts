@@ -34,7 +34,7 @@ export function useGlyph() {
     setRunning(false);
   }
 
-  function run(source: string) {
+  function run(source: string, inputs: string[] = []) {
     cleanup();
     setError("");
     setResult(null);
@@ -67,7 +67,7 @@ export function useGlyph() {
       stop();
     }, 5000);
 
-    instance.postMessage(source);
+    instance.postMessage({ source, inputs });
   }
 
   useEffect(() => {
@@ -79,3 +79,4 @@ export function useGlyph() {
 
   return { result, error, running, run, stop };
 }
+

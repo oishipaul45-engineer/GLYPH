@@ -27,6 +27,7 @@ export default function Studio() {
     () => localStorage.getItem("glyph-source") ?? defaultCode
   );
   const [tab, setTab] = useState("output");
+  const [programInput, setProgramInput] = useState("");
   const [step, setStep] = useState(0);
 
   const { result, error, running, run, stop } = useGlyph();
@@ -39,7 +40,7 @@ export default function Studio() {
 
   function execute() {
     setStep(0);
-    run(code);
+    run(code, programInput === "" ? [] : programInput.split("\n"));
   }
 
   function download() {
@@ -97,7 +98,20 @@ export default function Studio() {
         </div>
       </div>
 
-      <div className="workspace">
+      <div className="glyph-input-panel">
+  <div>
+    <strong>PROGRAM INPUT</strong>
+    <p>For ask statements, enter one answer per line.</p>
+  </div>
+  <textarea
+    value={programInput}
+    onChange={e => setProgramInput(e.target.value)}
+    placeholder="Enter program inputs here..."
+    aria-label="Program inputs"
+  />
+</div>
+
+<div className="workspace">
         <div className="monaco-panel">
   <div className="editor-run-bar">
     <span>program.glyph</span>
@@ -257,4 +271,5 @@ export default function Studio() {
     </main>
   );
 }
+
 

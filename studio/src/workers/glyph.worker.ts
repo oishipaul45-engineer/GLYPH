@@ -1,8 +1,15 @@
 ﻿import { runGlyph } from "../../../engine/index.js";
 
-self.onmessage = (event: MessageEvent<string>) => {
+self.onmessage = (event: MessageEvent) => {
   try {
-    const result = runGlyph(event.data);
+    const payload = typeof event.data === "string"
+      ? { source: event.data, inputs: [] }
+      : event.data;
+
+    const result = runGlyph(
+      payload.source,
+      payload.inputs ?? []
+    );
 
     self.postMessage({
       success: true,

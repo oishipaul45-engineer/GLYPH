@@ -9,33 +9,50 @@ export type Value =
 
 export class Environment {
   private variables = new Map<string, Value>();
+  private parent?: Environment;
+
+  constructor(parent?: Environment) {
+    this.parent = parent;
+  }
 
   set(name: string, value: Value): void {
     this.variables.set(name, value);
   }
 
+  has(name: string): boolean {
+    return this.variables.has(name) ||
+      Boolean(this.parent?.has(name));
+  }
+
   get(name: string): Value {
-    if (!this.variables.has(name)) {
-      const correction = suggest(
-        name,
-        [...this.variables.keys()]
-      );
+    if (this.variables.has(name)) {
+      return this.variables.get(name)!;
+    }
 
-      if (correction) {
-        throw new Error(
-          `I cannot find '${name}'. Did you mean '${correction}'? Try: say ${correction}`
-        );
-      }
+    if (this.parent?.has(name)) {
+      return this.parent.get(name);
+    }
 
+    const correction = suggest(
+      name,
+      Object.keys(this.snapshot())
+    );
+
+    if (correction) {
       throw new Error(
-        `I cannot find '${name}'. Create this variable before using it.`
+        `I cannot find '${name}'. Did you mean '${correction}'?`
       );
     }
 
-    return this.variables.get(name)!;
+    throw new Error(
+      `I cannot find '${name}'. Create it before using it.`
+    );
   }
 
   snapshot(): Record<string, Value> {
-    return Object.fromEntries(this.variables);
+    return {
+      ...this.parent?.snapshot(),
+      ...Object.fromEntries(this.variables)
+    };
   }
 }

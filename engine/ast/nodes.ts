@@ -13,6 +13,8 @@ export type Statement =
   | { kind: "Repeat"; count: Expression; body: Statement[]; line: number }
   | { kind: "While"; condition: Expression; body: Statement[]; line: number }
   | { kind: "For"; name: string; iterable: Expression; body: Statement[]; line: number }
+  | { kind: "Action"; name: string; params: string[]; body: Statement[]; line: number }
+  | { kind: "Return"; value: Expression; line: number }
   | { kind: "Expression"; value: Expression; line: number };
 
 export interface Program {
