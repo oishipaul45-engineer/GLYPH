@@ -1,0 +1,9 @@
+﻿# GLYPH mathematics example
+# Exercise: addition 17
+
+first = 204
+second = 19
+
+result = first + second
+
+say result
