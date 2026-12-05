@@ -1,4 +1,6 @@
-﻿import { convert, formatMoney } from "../stdlib/measurements.js";
+﻿import { suggest } from "../diagnostics/suggestions.js";
+import { callBuiltin } from "../stdlib/builtins.js";
+import { convert, formatMoney } from "../stdlib/measurements.js";
 import type { Expression, Statement, Program } from "../ast/nodes.js";
 import { Environment } from "../runtime/environment.js";
 import type { Value } from "../runtime/environment.js";
@@ -365,6 +367,9 @@ export class Interpreter {
       return formatMoney(this.number(args[0]), args[1]);
     }
 
+    const builtin = callBuiltin(name, args);
+    if (builtin !== undefined) return builtin;
+
     const value = args[0] ?? null;
 
     if (args.length !== 1) {
@@ -417,10 +422,28 @@ export class Interpreter {
       }
 
       default:
-        throw new Error(`I don't know an action called '${name}'.`);
+        {
+  const correction = suggest(name, [
+    ...this.actions.keys(),
+    "ask", "text", "number", "length",
+    "upper", "lower", "round", "abs",
+    "sqrt", "convert", "money",
+    "maximum", "minimum", "average",
+    "sum", "power", "factorial",
+    "reverse", "contains", "join",
+    "trim", "floor", "ceil"
+  ]);
+
+  throw new Error(
+    `I don't know an action called '${name}'.` +
+    (correction ? ` Did you mean '${correction}'?` : "")
+  );
+}
     }
   }
 }
+
+
 
 
 
