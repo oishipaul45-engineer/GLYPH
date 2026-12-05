@@ -1,4 +1,7 @@
-﻿import { registerGlyphCompletion } from "../components/glyphCompletion";
+﻿import { useRef } from "react";
+import type { editor } from "monaco-editor";
+import type { Monaco } from "@monaco-editor/react";
+import { registerGlyphCompletion } from "../components/glyphCompletion";
 import { explainProgram } from "../../../engine/explain/index";
 import type { Program } from "../../../engine/ast/nodes";
 import { useEffect, useState } from "react";
@@ -26,6 +29,9 @@ if energy > 50
 end`;
 
 export default function Studio() {
+  const glyphEditorRef = useRef<editor.IStandaloneCodeEditor | null>(null);
+  const glyphMonacoRef = useRef<Monaco | null>(null);
+  const executedSourceRef = useRef("");
   const [code, setCode] = useState(
     () => localStorage.getItem("glyph-source") ?? defaultCode
   );
@@ -41,7 +47,38 @@ export default function Studio() {
 
   const trace = result?.traces[step];
 
+  useEffect(() => {
+    const instance = glyphEditorRef.current;
+    const monaco = glyphMonacoRef.current;
+    const model = instance?.getModel();
+
+    if (!monaco || !model) return;
+
+    monaco.editor.setModelMarkers(model, "glyph", []);
+
+    if (!error || executedSourceRef.current !== code) return;
+
+    const match = /Line (\d+)/i.exec(error);
+    if (!match) return;
+
+    const line = Number(match[1]);
+
+    if (line < 1 || line > model.getLineCount()) return;
+
+    monaco.editor.setModelMarkers(model, "glyph", [
+      {
+        startLineNumber: line,
+        startColumn: 1,
+        endLineNumber: line,
+        endColumn: model.getLineMaxColumn(line),
+        message: error,
+        severity: monaco.MarkerSeverity.Error
+      }
+    ]);
+  }, [error, code]);
+
   function execute() {
+    executedSourceRef.current = code;
     setStep(0);
     run(code, programInput === "" ? [] : programInput.split("\n"));
   }
@@ -167,10 +204,12 @@ export default function Studio() {
               });
             }}
             onMount={(editor, monaco) => {
+              glyphEditorRef.current = editor;
+              glyphMonacoRef.current = monaco;
               editor.addCommand(
                 monaco.KeyMod.CtrlCmd | monaco.KeyCode.Enter,
                 () => {
-                  const source = editor.getValue();
+                  const source = editor.getValue(); executedSourceRef.current = source;
                   setStep(0);
                   run(source);
                 }
@@ -334,6 +373,7 @@ acceptSuggestionOnEnter: "on",
     </main>
   );
 }
+
 
 
 
