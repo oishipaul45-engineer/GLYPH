@@ -8,7 +8,7 @@ export default function App() {
   return (
     <BrowserRouter>
       <header className="navbar">
-        <Link to="/" className="wordmark">GLYPH<span>✳</span></Link>
+        <Link to="/" className="wordmark"><img src="/glyph-logo.png" alt="GLYPH" className="brand-logo" /></Link>
 
         <nav>
           <NavLink to="/" end>HOME</NavLink>
@@ -27,10 +27,12 @@ export default function App() {
       </Routes>
 
       <footer>
-        <strong>GLYPH✳</strong>
+        <img src="/glyph-logo-light.png" alt="GLYPH" className="footer-logo" />
         <span>HUMAN FIRST. COMPUTER SECOND.</span>
         <span>INDEPENDENT LANGUAGE PROJECT</span>
       </footer>
     </BrowserRouter>
   );
 }
+
+
