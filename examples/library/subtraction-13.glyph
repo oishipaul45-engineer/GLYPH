@@ -1,0 +1,9 @@
+﻿# GLYPH mathematics example
+# Exercise: subtraction 13
+
+first = 156
+second = 15
+
+result = first - second
+
+say result
