@@ -88,7 +88,7 @@ export default function Home() {
       <div className="marquee">
         <div className="marquee-track">
           {[0, 1, 2, 3].map(i => (
-            <span key={i}>LESS SYNTAX. MORE IMAGINATION.  </span>
+            <span key={i}>LESS SYNTAX. MORE IMAGINATION. </span>
           ))}
         </div>
       </div>
@@ -102,7 +102,7 @@ export default function Home() {
             not memorising complicated syntax.
             GLYPH makes your first line of code feel natural.
           </p>
-          <span className="big-symbol"></span>
+          
         </div>
       </section>
 
@@ -193,4 +193,5 @@ export default function Home() {
     </main>
   );
 }
+
 
