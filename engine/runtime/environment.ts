@@ -5,7 +5,7 @@ export type Value =
   | number
   | boolean
   | null
-  | Value[];
+  | Value[] | { [key: string]: Value };
 
 export class Environment {
   private variables = new Map<string, Value>();
@@ -56,3 +56,4 @@ export class Environment {
     };
   }
 }
+

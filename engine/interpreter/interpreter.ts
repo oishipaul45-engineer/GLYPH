@@ -1,4 +1,6 @@
-﻿import { callCollection } from "../stdlib/collections.js";
+﻿import { callDrawing } from "../stdlib/drawing.js";
+import { callRecord } from "../stdlib/records.js";
+import { callCollection } from "../stdlib/collections.js";
 import { suggest } from "../diagnostics/suggestions.js";
 import { callBuiltin } from "../stdlib/builtins.js";
 import { convert, formatMoney } from "../stdlib/measurements.js";
@@ -19,6 +21,10 @@ function display(value: Value): string {
   if (Array.isArray(value)) {
     return "[" + value.map(display).join(", ") + "]";
   }
+  if (typeof value === "object" && value !== null) {
+    return JSON.stringify(value);
+  }
+
   return String(value);
 }
 
@@ -49,6 +55,7 @@ export class Interpreter {
   private traces: Trace[] = [];
   private steps = 0;
   private maxSteps = 10000;
+  private evaluationDepth = 0;
   private maxOutput = 100000;
   private outputSize = 0;
 
@@ -59,6 +66,7 @@ export class Interpreter {
     this.output = [];
     this.traces = [];
     this.steps = 0;
+    this.evaluationDepth = 0;
     this.outputSize = 0;
 
     this.executeBlock(program.body);
@@ -213,6 +221,22 @@ export class Interpreter {
   }
 
   private evaluate(expression: Expression): Value {
+    this.tick();
+
+    if (this.evaluationDepth >= 128) {
+      throw new Error("This expression is too deeply nested.");
+    }
+
+    this.evaluationDepth++;
+
+    try {
+      return this.evaluateExpression(expression);
+    } finally {
+      this.evaluationDepth--;
+    }
+  }
+
+  private evaluateExpression(expression: Expression): Value {
     switch (expression.kind) {
       case "Literal":
         return expression.value;
@@ -368,6 +392,12 @@ export class Interpreter {
       return formatMoney(this.number(args[0]), args[1]);
     }
 
+    const drawing = callDrawing(name, args);
+    if (drawing !== undefined) return drawing;
+
+    const recordResult = callRecord(name, args);
+    if (recordResult !== undefined) return recordResult;
+
     const collection = callCollection(name, args);
     if (collection !== undefined) return collection;
 
@@ -446,6 +476,9 @@ export class Interpreter {
     }
   }
 }
+
+
+
 
 
 
