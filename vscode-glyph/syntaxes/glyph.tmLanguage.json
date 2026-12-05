@@ -1,0 +1,50 @@
+﻿{
+  "name": "GLYPH",
+  "scopeName": "source.glyph",
+  "patterns": [
+    {
+      "name": "comment.line.glyph",
+      "match": "(#|//).*$"
+    },
+    {
+      "name": "string.quoted.double.glyph",
+      "begin": "\"",
+      "end": "\"",
+      "patterns": [
+        {
+          "name": "constant.character.escape.glyph",
+          "match": "\\\\."
+        }
+      ]
+    },
+    {
+      "name": "string.quoted.single.glyph",
+      "begin": "'",
+      "end": "'"
+    },
+    {
+      "name": "keyword.control.glyph",
+      "match": "\\b(say|ask|if|else|end|repeat|times|while|for|in|action|return|and|or|not|plus|minus|after|of|multiplied|divided|by)\\b"
+    },
+    {
+      "name": "keyword.control.multilingual.glyph",
+      "match": "(বলো|যদি|নাহলে|শেষ|পুনরাবৃত্তি|বার|बोलो|अगर|वरना|समाप्त|दोहराओ|बार)"
+    },
+    {
+      "name": "constant.language.glyph",
+      "match": "\\b(true|false|nothing)\\b"
+    },
+    {
+      "name": "constant.numeric.glyph",
+      "match": "[0-9০-৯०-९]+(\\.[0-9০-৯०-९]+)?%?"
+    },
+    {
+      "name": "support.function.glyph",
+      "match": "\\b(sum|average|maximum|minimum|sort|range|length|record|get|put|convert|money|number|text|factorial|circle|square|rectangle|triangle)\\b"
+    },
+    {
+      "name": "keyword.operator.glyph",
+      "match": "[+*/%=<>!-]+"
+    }
+  ]
+}
