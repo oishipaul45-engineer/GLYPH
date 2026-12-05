@@ -1,0 +1,9 @@
+﻿# GLYPH mathematics example
+# Exercise: subtraction 38
+
+first = 456
+second = 40
+
+result = first - second
+
+say result
