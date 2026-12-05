@@ -1,0 +1,9 @@
+﻿# GLYPH mathematics example
+# Exercise: multiplication 14
+
+first = 168
+second = 16
+
+result = first * second
+
+say result
