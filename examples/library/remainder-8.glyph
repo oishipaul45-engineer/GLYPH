@@ -1,0 +1,9 @@
+﻿# GLYPH mathematics example
+# Exercise: remainder 8
+
+first = 96
+second = 10
+
+result = first % second
+
+say result
