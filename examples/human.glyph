@@ -1,0 +1,43 @@
+﻿say "WELCOME TO GLYPH"
+say "----------------"
+
+price = 1000
+discount = 20%
+
+say "Original price:"
+say price
+
+say "Discounted price:"
+say price after discount
+
+say "20 percent of 500:"
+say 20% of 500
+
+say 50 plus 25
+say 100 minus 30
+say 12 multiplied by 5
+say 100 divided by 4
+
+# Bengali
+
+বলো "বাংলায় প্রোগ্রামিং"
+
+নাম = "কলকাতা"
+বলো নাম
+
+পুনরাবৃত্তি ৩ বার
+    বলো "নমস্কার"
+শেষ
+
+# Hindi
+
+बोलो "हिंदी में प्रोग्रामिंग"
+
+नाम = "भारत"
+बोलो नाम
+
+दोहराओ ३ बार
+    बोलो "नमस्ते"
+समाप्त
+
+say "GLYPH execution complete"

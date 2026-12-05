@@ -1,0 +1,81 @@
+﻿import { useEffect, useRef, useState } from "react";
+
+export interface GlyphResult {
+  output: string[];
+  memory: Record<string, unknown>;
+  steps: number;
+  tokens: unknown[];
+  ast: unknown;
+  traces: {
+    step: number;
+    line: number;
+    operation: string;
+    memory: Record<string, unknown>;
+    output: string[];
+  }[];
+}
+
+export function useGlyph() {
+  const worker = useRef<Worker | null>(null);
+  const timer = useRef<number | undefined>(undefined);
+
+  const [result, setResult] = useState<GlyphResult | null>(null);
+  const [error, setError] = useState("");
+  const [running, setRunning] = useState(false);
+
+  function cleanup() {
+    worker.current?.terminate();
+    worker.current = null;
+    window.clearTimeout(timer.current);
+  }
+
+  function stop() {
+    cleanup();
+    setRunning(false);
+  }
+
+  function run(source: string) {
+    cleanup();
+    setError("");
+    setResult(null);
+    setRunning(true);
+
+    const instance = new Worker(
+      new URL("../workers/glyph.worker.ts", import.meta.url),
+      { type: "module" }
+    );
+
+    worker.current = instance;
+
+    instance.onmessage = (event) => {
+      if (event.data.success) {
+        setResult(event.data.result);
+      } else {
+        setError(event.data.error);
+      }
+
+      stop();
+    };
+
+    instance.onerror = (event) => {
+      setError(event.message || "The language engine could not start.");
+      stop();
+    };
+
+    timer.current = window.setTimeout(() => {
+      setError("Execution stopped: your program exceeded the time limit.");
+      stop();
+    }, 5000);
+
+    instance.postMessage(source);
+  }
+
+  useEffect(() => {
+    return () => {
+      worker.current?.terminate();
+      window.clearTimeout(timer.current);
+    };
+  }, []);
+
+  return { result, error, running, run, stop };
+}

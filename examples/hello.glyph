@@ -1,0 +1,37 @@
+﻿# Welcome to GLYPH
+
+say "HELLO, UNIVERSE!"
+say "Programming without complexity."
+
+energy = 100
+
+if energy > 50
+    say "System alive"
+else
+    say "System sleeping"
+end
+
+repeat 3 times
+    say "GLYPH is running"
+end
+
+fruits = ["Apple", "Mango", "Orange"]
+
+for fruit in fruits
+    say fruit
+end
+
+price = 500
+discount = 0.2
+total = price - price * discount
+
+say "Final price: " + text(total)
+
+count = 3
+
+while count > 0
+    say count
+    count = count - 1
+end
+
+say "Execution complete!"
