@@ -1,34 +1,72 @@
-﻿{
-  "name": "glyph-language",
-  "displayName": "GLYPH Language",
-  "description": "Language support for the human-first GLYPH programming language.",
-  "version": "0.1.0",
-  "publisher": "glyph-language",
-  "engines": {
-    "vscode": "^1.85.0"
-  },
-  "categories": ["Programming Languages", "Snippets"],
-  "contributes": {
-    "languages": [
-      {
-        "id": "glyph",
-        "aliases": ["GLYPH", "Glyph"],
-        "extensions": [".glyph"],
-        "configuration": "./language-configuration.json"
-      }
-    ],
-    "grammars": [
-      {
-        "language": "glyph",
-        "scopeName": "source.glyph",
-        "path": "./syntaxes/glyph.tmLanguage.json"
-      }
-    ],
-    "snippets": [
-      {
-        "language": "glyph",
-        "path": "./snippets/glyph.json"
-      }
-    ]
-  }
+{
+    "name":  "glyph-language",
+    "displayName":  "GLYPH Language",
+    "description":  "Language support for the human-first GLYPH programming language.",
+    "version":  "0.2.0",
+    "publisher":  "glyph-language",
+    "engines":  {
+                    "vscode":  "^1.85.0"
+                },
+    "categories":  [
+                       "Programming Languages",
+                       "Snippets"
+                   ],
+    "contributes":  {
+                        "languages":  [
+                                          {
+                                              "id":  "glyph",
+                                              "aliases":  [
+                                                              "GLYPH",
+                                                              "Glyph"
+                                                          ],
+                                              "extensions":  [
+                                                                 ".glyph"
+                                                             ],
+                                              "configuration":  "./language-configuration.json",
+                                              "icon":  {
+                                                           "light":  "./icons/glyph.png",
+                                                           "dark":  "./icons/glyph.png"
+                                                       }
+                                          }
+                                      ],
+                        "grammars":  [
+                                         {
+                                             "language":  "glyph",
+                                             "scopeName":  "source.glyph",
+                                             "path":  "./syntaxes/glyph.tmLanguage.json"
+                                         }
+                                     ],
+                        "snippets":  [
+                                         {
+                                             "language":  "glyph",
+                                             "path":  "./snippets/glyph.json"
+                                         }
+                                     ],
+                        "commands":  [
+                                         {
+                                             "title":  "Run GLYPH",
+                                             "command":  "glyph.run",
+                                             "icon":  "$(play)",
+                                             "category":  "GLYPH"
+                                         }
+                                     ],
+                        "menus":  {
+                                      "editor/title":  [
+                                                           {
+                                                               "group":  "navigation@1",
+                                                               "command":  "glyph.run",
+                                                               "when":  "editorLangId == glyph"
+                                                           }
+                                                       ]
+                                  },
+                        "keybindings":  [
+                                            {
+                                                "key":  "ctrl+alt+g",
+                                                "command":  "glyph.run",
+                                                "when":  "editorTextFocus \u0026\u0026 editorLangId == glyph"
+                                            }
+                                        ]
+                    },
+    "main":  "./extension.cjs",
+    "icon":  "icons/glyph.png"
 }

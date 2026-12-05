@@ -1,4 +1,4 @@
-﻿{
+{
   "Hello World": {
     "prefix": "say",
     "body": ["say \"${1:Hello World}\""],
