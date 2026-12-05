@@ -35,6 +35,15 @@ export function useGlyph() {
   }
 
   function run(source: string, inputs: string[] = []) {
+    execute(source, inputs, 0);
+  }
+
+  function execute(source: string, inputs: string[], attempts: number) {
+    if (attempts >= 50) {
+      setError("This program requires too many inputs.");
+      stop();
+      return;
+    }
     cleanup();
     setError("");
     setResult(null);
@@ -51,7 +60,24 @@ export function useGlyph() {
       if (event.data.success) {
         setResult(event.data.result);
       } else {
-        setError(event.data.error);
+        const message = String(event.data.error);
+        const request = /Input needed: ([\s\S]+)/.exec(message);
+
+        if (request) {
+          stop();
+
+          const answer = window.prompt(request[1]);
+
+          if (answer === null) {
+            setError("Program input cancelled.");
+            return;
+          }
+
+          execute(source, [...inputs, answer], attempts + 1);
+          return;
+        }
+
+        setError(message);
       }
 
       stop();
@@ -79,4 +105,5 @@ export function useGlyph() {
 
   return { result, error, running, run, stop };
 }
+
 

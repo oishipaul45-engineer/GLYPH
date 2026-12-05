@@ -1540,3 +1540,47 @@ footer strong {
     }
 }
 
+
+.glyph-explanation > small {
+    color: #d5ff40;
+    font: 11px "JetBrains Mono", monospace;
+    letter-spacing: 1px;
+}
+
+.glyph-explanation article {
+    border-bottom: 1px solid #444;
+    padding: 20px 0;
+}
+
+.glyph-explanation article span {
+    font: 10px "JetBrains Mono", monospace;
+    color: #d5ff40;
+}
+
+.glyph-explanation article p {
+    line-height: 1.7;
+    font-size: 15px;
+    margin-top: 9px;
+    color: #eee;
+}
+
+.inspector-tabs {
+    flex-wrap: wrap;
+    gap: 5px;
+}
+
+
+.glyph-fix {
+    display: block;
+    margin-top: 15px;
+    padding: 12px 18px;
+    border: 0;
+    background: #d5ff40;
+    color: #111;
+    font: 700 12px "DM Sans", sans-serif;
+}
+
+.glyph-fix:hover {
+    background: white;
+}
+

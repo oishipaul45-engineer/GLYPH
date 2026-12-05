@@ -1,4 +1,7 @@
-﻿import { useEffect, useState } from "react";
+﻿import { registerGlyphCompletion } from "../components/glyphCompletion";
+import { explainProgram } from "../../../engine/explain/index";
+import type { Program } from "../../../engine/ast/nodes";
+import { useEffect, useState } from "react";
 import Editor from "@monaco-editor/react";
 import {
   Play, Square, Download, Upload, Terminal,
@@ -92,9 +95,7 @@ export default function Studio() {
             <Square size={16} /> Stop
           </button>
 
-          <button className="run-button" onClick={execute} disabled={running}>
-            <Play size={17} /> {running ? "RUNNING" : "RUN"}
-          </button>
+          
         </div>
       </div>
 
@@ -131,7 +132,7 @@ export default function Studio() {
             value={code}
             onChange={value => setCode(value ?? "")}
             beforeMount={monaco => {
-              monaco.languages.register({ id: "glyph" });
+              monaco.languages.register({ id: "glyph" }); registerGlyphCompletion(monaco);
 
               monaco.languages.setMonarchTokensProvider("glyph", {
                 tokenizer: {
@@ -177,6 +178,17 @@ export default function Studio() {
             }}
             options={{
               fontSize: 16,
+quickSuggestions: {
+    other: true,
+    comments: false,
+    strings: false
+},
+quickSuggestionsDelay: 100,
+suggestOnTriggerCharacters: true,
+wordBasedSuggestions: "off",
+snippetSuggestions: "top",
+tabCompletion: "on",
+acceptSuggestionOnEnter: "on",
               fontFamily: "JetBrains Mono, monospace",
               minimap: { enabled: false },
               padding: { top: 24 },
@@ -190,7 +202,7 @@ export default function Studio() {
 
         <aside className="inspector">
           <div className="inspector-tabs">
-            {["output", "memory", "trace"].map(item => (
+            {["output", "memory", "trace", "explain"].map(item => (
               <button
                 key={item}
                 className={tab === item ? "active" : ""}
@@ -202,7 +214,44 @@ export default function Studio() {
           </div>
 
           <div className="inspector-content">
-            {error && <div className="error-box">{error}</div>}
+            {error && (
+  <div className="error-box">
+    <p>{error}</p>
+
+    {(() => {
+      const missing = /(?:find|called) '([^']+)'/.exec(error);
+      const correction = /Did you mean '([^']+)'/.exec(error);
+      const lineMatch = /Line (\d+):/.exec(error);
+
+      if (!missing || !correction || !lineMatch) return null;
+
+      return (
+        <button className="glyph-fix"
+          onClick={() => {
+            const lines = code.split("\n");
+            const index = Number(lineMatch[1]) - 1;
+
+            if (index < 0 || index >= lines.length) return;
+
+            const escaped = missing[1].replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+            const pattern = new RegExp(
+              "(^|[^\\p{L}\\p{M}\\p{N}_])" + escaped +
+              "(?=$|[^\\p{L}\\p{M}\\p{N}_])", "u"
+            );
+
+            lines[index] = lines[index].replace(
+              pattern,
+              (_, prefix: string) => prefix + correction[1]
+            );
+
+            setCode(lines.join("\n"));
+          }}>
+          APPLY FIX: {correction[1]}
+        </button>
+      );
+    })()}
+  </div>
+)}
 
             {!result && !error && (
               <div className="empty-state">
@@ -219,7 +268,21 @@ export default function Studio() {
               </>
             )}
 
-            {result && tab === "memory" && (
+            {result && tab === "explain" && (
+  <div className="glyph-explanation">
+    <small>UNDERSTAND YOUR PROGRAM</small>
+
+    {explainProgram(result.ast as Program).map((item, index) => (
+      <article key={index}
+        style={{ paddingLeft: item.depth * 14 }}>
+        <span>LINE {item.line}</span>
+        <p>{item.description}</p>
+      </article>
+    ))}
+  </div>
+)}
+
+{result && tab === "memory" && (
               Object.entries(result.memory).map(([key, value]) => (
                 <div className="memory-item" key={key}>
                   <span>{key}</span>
@@ -271,6 +334,11 @@ export default function Studio() {
     </main>
   );
 }
+
+
+
+
+
 
 
 

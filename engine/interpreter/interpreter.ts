@@ -1,4 +1,5 @@
-﻿import { suggest } from "../diagnostics/suggestions.js";
+﻿import { callCollection } from "../stdlib/collections.js";
+import { suggest } from "../diagnostics/suggestions.js";
 import { callBuiltin } from "../stdlib/builtins.js";
 import { convert, formatMoney } from "../stdlib/measurements.js";
 import type { Expression, Statement, Program } from "../ast/nodes.js";
@@ -367,6 +368,9 @@ export class Interpreter {
       return formatMoney(this.number(args[0]), args[1]);
     }
 
+    const collection = callCollection(name, args);
+    if (collection !== undefined) return collection;
+
     const builtin = callBuiltin(name, args);
     if (builtin !== undefined) return builtin;
 
@@ -442,6 +446,7 @@ export class Interpreter {
     }
   }
 }
+
 
 
 
